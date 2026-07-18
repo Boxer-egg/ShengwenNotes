@@ -33,7 +33,6 @@
 		6C3E65BA83BA3C532EE2307B /* AppError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppError.swift; sourceTree = "<group>"; };
 		865A7DBEB7A05A9B3AC5C563 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
 		CB5239FA02C632264CC171DF /* ShengwenNotesTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = ShengwenNotesTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		D57FC73E4C9FF6FE3FF20E28 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		E5AC415FCD07595464ED638F /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
 		ED506D7F48F953D7803ADF2A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -67,7 +66,6 @@
 			isa = PBXGroup;
 			children = (
 				ED506D7F48F953D7803ADF2A /* Assets.xcassets */,
-				D57FC73E4C9FF6FE3FF20E28 /* Info.plist */,
 				576170F8E94B4E8FD5D6A02A /* ShengwenNotes.entitlements */,
 				2C5820991F69C4E370A0BAF6 /* ShengwenNotesApp.swift */,
 				346D3A6D8E9B2534774A0687 /* Core */,
@@ -247,8 +245,10 @@
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				DEVELOPMENT_ASSET_PATHS = "\"ShengwenNotes/Preview Content\"";
 				ENABLE_PREVIEWS = YES;
-				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_FILE = ShengwenNotes/Info.plist;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "声文笔记需要访问麦克风以进行录音和实时转写，帮助您记录对话内容。";
+				INFOPLIST_KEY_NSRemindersUsageDescription = "声文笔记需要将待办事项添加到您的系统提醒事项中。";
+				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "声文笔记需要使用语音识别将您的录音转换为文字，所有处理均在设备端完成。";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -409,8 +409,10 @@
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				DEVELOPMENT_ASSET_PATHS = "\"ShengwenNotes/Preview Content\"";
 				ENABLE_PREVIEWS = YES;
-				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_FILE = ShengwenNotes/Info.plist;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "声文笔记需要访问麦克风以进行录音和实时转写，帮助您记录对话内容。";
+				INFOPLIST_KEY_NSRemindersUsageDescription = "声文笔记需要将待办事项添加到您的系统提醒事项中。";
+				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "声文笔记需要使用语音识别将您的录音转换为文字，所有处理均在设备端完成。";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
