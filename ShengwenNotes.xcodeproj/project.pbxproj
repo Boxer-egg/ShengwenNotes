@@ -17,6 +17,7 @@
 		2C5820991F69C4E370A0BAF6 /* ShengwenNotesApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShengwenNotesApp.swift; sourceTree = "<group>"; };
 		35AF8820412024EF873BB65C /* ShengwenNotes.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = ShengwenNotes.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		865A7DBEB7A05A9B3AC5C563 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F6789012345678 /* ShengwenNotes.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = ShengwenNotes.entitlements; sourceTree = "<group>"; };
 		D57FC73E4C9FF6FE3FF20E28 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		E5AC415FCD07595464ED638F /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
 		ED506D7F48F953D7803ADF2A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -36,6 +37,7 @@
 			children = (
 				ED506D7F48F953D7803ADF2A /* Assets.xcassets */,
 				D57FC73E4C9FF6FE3FF20E28 /* Info.plist */,
+				A1B2C3D4E5F6789012345678 /* ShengwenNotes.entitlements */,
 				2C5820991F69C4E370A0BAF6 /* ShengwenNotesApp.swift */,
 				A17AB25EC54182CED7E741A4 /* Preview Content */,
 				13CF8F3C767B77384D48D824 /* Views */,
@@ -147,6 +149,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = ShengwenNotes/ShengwenNotes.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_ASSET_PATHS = "\"ShengwenNotes/Preview Content\"";
@@ -291,6 +294,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = ShengwenNotes/ShengwenNotes.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_ASSET_PATHS = "\"ShengwenNotes/Preview Content\"";
