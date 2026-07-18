@@ -10,14 +10,29 @@
 		43C4CA74F60C8B61CAE2C074 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 865A7DBEB7A05A9B3AC5C563 /* HomeView.swift */; };
 		754D383A17C8C27994EFC6BC /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = ED506D7F48F953D7803ADF2A /* Assets.xcassets */; };
 		80657B8CD9D7D76AB5F74F7B /* ShengwenNotesApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C5820991F69C4E370A0BAF6 /* ShengwenNotesApp.swift */; };
+		8B0FC3BE8253AF4EF69DF818 /* AppErrorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20859C84D7286E733F3837B1 /* AppErrorTests.swift */; };
 		B8333B0E13AF00BDBF079371 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = E5AC415FCD07595464ED638F /* Preview Assets.xcassets */; };
+		C909FD3B646767123EE44694 /* AppError.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C3E65BA83BA3C532EE2307B /* AppError.swift */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		FA82D1F06780E0D84BF91D20 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 0254B66F7B410DA8C2952571 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A7ECBB86B21821FF06A6EA53;
+			remoteInfo = ShengwenNotes;
+		};
+/* End PBXContainerItemProxy section */
+
 /* Begin PBXFileReference section */
+		20859C84D7286E733F3837B1 /* AppErrorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppErrorTests.swift; sourceTree = "<group>"; };
 		2C5820991F69C4E370A0BAF6 /* ShengwenNotesApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShengwenNotesApp.swift; sourceTree = "<group>"; };
 		35AF8820412024EF873BB65C /* ShengwenNotes.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = ShengwenNotes.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		576170F8E94B4E8FD5D6A02A /* ShengwenNotes.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = ShengwenNotes.entitlements; sourceTree = "<group>"; };
+		6C3E65BA83BA3C532EE2307B /* AppError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppError.swift; sourceTree = "<group>"; };
 		865A7DBEB7A05A9B3AC5C563 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
-		A1B2C3D4E5F6789012345678 /* ShengwenNotes.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = ShengwenNotes.entitlements; sourceTree = "<group>"; };
+		CB5239FA02C632264CC171DF /* ShengwenNotesTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = ShengwenNotesTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		D57FC73E4C9FF6FE3FF20E28 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		E5AC415FCD07595464ED638F /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
 		ED506D7F48F953D7803ADF2A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -32,13 +47,30 @@
 			path = Views;
 			sourceTree = "<group>";
 		};
+		1911C1B96D5FB6A504EC4088 /* Errors */ = {
+			isa = PBXGroup;
+			children = (
+				6C3E65BA83BA3C532EE2307B /* AppError.swift */,
+			);
+			path = Errors;
+			sourceTree = "<group>";
+		};
+		346D3A6D8E9B2534774A0687 /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				1911C1B96D5FB6A504EC4088 /* Errors */,
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
 		558ADE50BD11F0A4E5A3D9EA /* ShengwenNotes */ = {
 			isa = PBXGroup;
 			children = (
 				ED506D7F48F953D7803ADF2A /* Assets.xcassets */,
 				D57FC73E4C9FF6FE3FF20E28 /* Info.plist */,
-				A1B2C3D4E5F6789012345678 /* ShengwenNotes.entitlements */,
+				576170F8E94B4E8FD5D6A02A /* ShengwenNotes.entitlements */,
 				2C5820991F69C4E370A0BAF6 /* ShengwenNotesApp.swift */,
+				346D3A6D8E9B2534774A0687 /* Core */,
 				A17AB25EC54182CED7E741A4 /* Preview Content */,
 				13CF8F3C767B77384D48D824 /* Views */,
 			);
@@ -53,18 +85,44 @@
 			path = "Preview Content";
 			sourceTree = "<group>";
 		};
+		A8062945B855C8ECF57289F3 /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				C100E90A87D2C227C629A1C1 /* Errors */,
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
 		C00E4B9AFB757E5EDD561D62 = {
 			isa = PBXGroup;
 			children = (
 				558ADE50BD11F0A4E5A3D9EA /* ShengwenNotes */,
+				E2864082270D118816A7E89B /* ShengwenNotesTests */,
 				E711B3142D29D79D009A3C5C /* Products */,
 			);
+			sourceTree = "<group>";
+		};
+		C100E90A87D2C227C629A1C1 /* Errors */ = {
+			isa = PBXGroup;
+			children = (
+				20859C84D7286E733F3837B1 /* AppErrorTests.swift */,
+			);
+			path = Errors;
+			sourceTree = "<group>";
+		};
+		E2864082270D118816A7E89B /* ShengwenNotesTests */ = {
+			isa = PBXGroup;
+			children = (
+				A8062945B855C8ECF57289F3 /* Core */,
+			);
+			path = ShengwenNotesTests;
 			sourceTree = "<group>";
 		};
 		E711B3142D29D79D009A3C5C /* Products */ = {
 			isa = PBXGroup;
 			children = (
 				35AF8820412024EF873BB65C /* ShengwenNotes.app */,
+				CB5239FA02C632264CC171DF /* ShengwenNotesTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -89,6 +147,24 @@
 			productName = ShengwenNotes;
 			productReference = 35AF8820412024EF873BB65C /* ShengwenNotes.app */;
 			productType = "com.apple.product-type.application";
+		};
+		DD1D577A608D1401BC2BEBC1 /* ShengwenNotesTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = ABFC305F480CC32D6EE33C3F /* Build configuration list for PBXNativeTarget "ShengwenNotesTests" */;
+			buildPhases = (
+				99F6EDF63A4044E977E6C55F /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				6404BF314642842D7D933719 /* PBXTargetDependency */,
+			);
+			name = ShengwenNotesTests;
+			packageProductDependencies = (
+			);
+			productName = ShengwenNotesTests;
+			productReference = CB5239FA02C632264CC171DF /* ShengwenNotesTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
 		};
 /* End PBXNativeTarget section */
 
@@ -116,6 +192,7 @@
 			projectRoot = "";
 			targets = (
 				A7ECBB86B21821FF06A6EA53 /* ShengwenNotes */,
+				DD1D577A608D1401BC2BEBC1 /* ShengwenNotesTests */,
 			);
 		};
 /* End PBXProject section */
@@ -133,16 +210,33 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		99F6EDF63A4044E977E6C55F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8B0FC3BE8253AF4EF69DF818 /* AppErrorTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		F391722CA72BCFDB1F36B8B0 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				C909FD3B646767123EE44694 /* AppError.swift in Sources */,
 				43C4CA74F60C8B61CAE2C074 /* HomeView.swift in Sources */,
 				80657B8CD9D7D76AB5F74F7B /* ShengwenNotesApp.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		6404BF314642842D7D933719 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A7ECBB86B21821FF06A6EA53 /* ShengwenNotes */;
+			targetProxy = FA82D1F06780E0D84BF91D20 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		4FD2E669C9DC0A301E9CCC44 /* Debug */ = {
@@ -151,10 +245,9 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = ShengwenNotes/ShengwenNotes.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_ASSET_PATHS = "\"ShengwenNotes/Preview Content\"";
 				ENABLE_PREVIEWS = YES;
-				GENERATE_INFOPLIST_FILE = YES;
+				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = ShengwenNotes/Info.plist;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
@@ -166,9 +259,9 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.yourcompany.ShengwenNotes;
 				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;
@@ -290,16 +383,33 @@
 			};
 			name = Debug;
 		};
+		C7E293FF4C8F08E5EA09B337 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ShengwenNotes.app/ShengwenNotes";
+			};
+			name = Debug;
+		};
 		CD07C1FF46171AB9AF2DF86F /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = ShengwenNotes/ShengwenNotes.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_ASSET_PATHS = "\"ShengwenNotes/Preview Content\"";
 				ENABLE_PREVIEWS = YES;
-				GENERATE_INFOPLIST_FILE = YES;
+				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = ShengwenNotes/Info.plist;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
@@ -311,10 +421,28 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.yourcompany.ShengwenNotes;
 				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		E9FD036CD7197EF8CCDE461D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ShengwenNotes.app/ShengwenNotes";
 			};
 			name = Release;
 		};
@@ -335,6 +463,15 @@
 			buildConfigurations = (
 				4FD2E669C9DC0A301E9CCC44 /* Debug */,
 				CD07C1FF46171AB9AF2DF86F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		ABFC305F480CC32D6EE33C3F /* Build configuration list for PBXNativeTarget "ShengwenNotesTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C7E293FF4C8F08E5EA09B337 /* Debug */,
+				E9FD036CD7197EF8CCDE461D /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
