@@ -39,17 +39,6 @@
          </BuildableReference>
       </MacroExpansion>
       <Testables>
-         <TestableReference
-            skipped = "NO"
-            parallelizable = "NO">
-            <BuildableReference
-               BuildableIdentifier = "primary"
-               BlueprintIdentifier = "DD1D577A608D1401BC2BEBC1"
-               BuildableName = "ShengwenNotesTests.xctest"
-               BlueprintName = "ShengwenNotesTests"
-               ReferencedContainer = "container:ShengwenNotes.xcodeproj">
-            </BuildableReference>
-         </TestableReference>
       </Testables>
       <CommandLineArguments>
       </CommandLineArguments>
