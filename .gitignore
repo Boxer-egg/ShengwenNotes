@@ -1,1 +1,6 @@
 .worktrees/
+xcuserdata/
+*.xcuserstate
+DerivedData/
+build/
+.DS_Store
