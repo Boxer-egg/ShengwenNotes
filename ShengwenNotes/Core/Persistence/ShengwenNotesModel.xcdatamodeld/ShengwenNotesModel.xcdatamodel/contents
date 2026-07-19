@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<model type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="22608.11" systemVersion="23B74" minimumToolsVersion="Automatic" sourceLanguage="Swift" userDefinedModelVersionIdentifier="">
+    <entity name="RecordingSession" representedClassName="RecordingSession" syncable="YES" codeGenerationType="class">
+        <attribute name="id" optional="YES" attributeType="UUID" usesScalarValueType="NO" />
+        <attribute name="title" optional="YES" attributeType="String" />
+        <attribute name="audioFileURL" optional="YES" attributeType="String" />
+        <attribute name="createdAt" optional="YES" attributeType="Date" usesScalarValueType="NO" />
+        <attribute name="duration" optional="YES" attributeType="Double" defaultValueString="0.0" usesScalarValueType="YES" />
+        <relationship name="segments" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="TranscriptionSegment" inverseName="session" inverseEntity="TranscriptionSegment" />
+    </entity>
+    <entity name="TranscriptionSegment" representedClassName="TranscriptionSegment" syncable="YES" codeGenerationType="class">
+        <attribute name="id" optional="YES" attributeType="UUID" usesScalarValueType="NO" />
+        <attribute name="speakerLabel" optional="YES" attributeType="String" />
+        <attribute name="text" optional="YES" attributeType="String" />
+        <attribute name="startTime" optional="YES" attributeType="Double" defaultValueString="0.0" usesScalarValueType="YES" />
+        <attribute name="endTime" optional="YES" attributeType="Double" defaultValueString="0.0" usesScalarValueType="YES" />
+        <relationship name="session" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="RecordingSession" inverseName="segments" inverseEntity="RecordingSession" />
+    </entity>
+    <entity name="SpeakerProfile" representedClassName="SpeakerProfile" syncable="YES" codeGenerationType="class">
+        <attribute name="id" optional="YES" attributeType="UUID" usesScalarValueType="NO" />
+        <attribute name="displayName" optional="YES" attributeType="String" />
+        <attribute name="referenceText" optional="YES" attributeType="String" />
+    </entity>
+</model>
