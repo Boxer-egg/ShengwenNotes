@@ -11,6 +11,7 @@
 		056F237F6106D98B1D719330 /* AudioRecorderProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99D9BC1CD496840ADB8534F1 /* AudioRecorderProtocol.swift */; };
 		1D6FB50C1C5D61B0A4EAD6AB /* TranscriptionServiceProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34491AD48070C976A76BE823 /* TranscriptionServiceProtocol.swift */; };
 		2A3DC3940D1F35DE4D0614B7 /* AISummaryServiceProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7329D9B85747B94A2272C749 /* AISummaryServiceProtocol.swift */; };
+		2F198FB81D69F9CFCAA75A41 /* RecordingButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 80B068258A1C9C8EC2375969 /* RecordingButton.swift */; };
 		32591D461E42DE4C9F3B26E2 /* TranscriptionService.swift in Sources */ = {isa = PBXBuildFile; fileRef = B99CD89E99C4D3EBADDB1523 /* TranscriptionService.swift */; };
 		3C3EB82408EB4D7BA9D6A22D /* OpenAIRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA1F64222004FA9269573740 /* OpenAIRequest.swift */; };
 		43C4CA74F60C8B61CAE2C074 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 865A7DBEB7A05A9B3AC5C563 /* HomeView.swift */; };
@@ -22,6 +23,7 @@
 		75B94D2A314D8815B1B98DAD /* ShengwenNotesModel.xcdatamodeld in Sources */ = {isa = PBXBuildFile; fileRef = 8C914BE10208B5EE36586E68 /* ShengwenNotesModel.xcdatamodeld */; };
 		80657B8CD9D7D76AB5F74F7B /* ShengwenNotesApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C5820991F69C4E370A0BAF6 /* ShengwenNotesApp.swift */; };
 		8B0FC3BE8253AF4EF69DF818 /* AppErrorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20859C84D7286E733F3837B1 /* AppErrorTests.swift */; };
+		9E7B42C1EBEE76B100A8DF16 /* LiveTranscriptionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 25E43DD597628A7735EF59DE /* LiveTranscriptionView.swift */; };
 		B8333B0E13AF00BDBF079371 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = E5AC415FCD07595464ED638F /* Preview Assets.xcassets */; };
 		BE3ECD37E9327CCFD5FB5FF6 /* TranscriptionServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 474C35B445011BDB15F58334 /* TranscriptionServiceTests.swift */; };
 		C909FD3B646767123EE44694 /* AppError.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C3E65BA83BA3C532EE2307B /* AppError.swift */; };
@@ -45,6 +47,7 @@
 /* Begin PBXFileReference section */
 		20859C84D7286E733F3837B1 /* AppErrorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppErrorTests.swift; sourceTree = "<group>"; };
 		220BC0BECDC9456B44139333 /* SpeakerLabelingServiceProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeakerLabelingServiceProtocol.swift; sourceTree = "<group>"; };
+		25E43DD597628A7735EF59DE /* LiveTranscriptionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveTranscriptionView.swift; sourceTree = "<group>"; };
 		2C5820991F69C4E370A0BAF6 /* ShengwenNotesApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShengwenNotesApp.swift; sourceTree = "<group>"; };
 		34491AD48070C976A76BE823 /* TranscriptionServiceProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TranscriptionServiceProtocol.swift; sourceTree = "<group>"; };
 		35AF8820412024EF873BB65C /* ShengwenNotes.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = ShengwenNotes.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -54,6 +57,7 @@
 		576170F8E94B4E8FD5D6A02A /* ShengwenNotes.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = ShengwenNotes.entitlements; sourceTree = "<group>"; };
 		6C3E65BA83BA3C532EE2307B /* AppError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppError.swift; sourceTree = "<group>"; };
 		7329D9B85747B94A2272C749 /* AISummaryServiceProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AISummaryServiceProtocol.swift; sourceTree = "<group>"; };
+		80B068258A1C9C8EC2375969 /* RecordingButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecordingButton.swift; sourceTree = "<group>"; };
 		865A7DBEB7A05A9B3AC5C563 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
 		926C75BA93BB38905A77C558 /* AISummaryServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AISummaryServiceTests.swift; sourceTree = "<group>"; };
 		99D9BC1CD496840ADB8534F1 /* AudioRecorderProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioRecorderProtocol.swift; sourceTree = "<group>"; };
@@ -76,6 +80,8 @@
 			isa = PBXGroup;
 			children = (
 				865A7DBEB7A05A9B3AC5C563 /* HomeView.swift */,
+				25E43DD597628A7735EF59DE /* LiveTranscriptionView.swift */,
+				5E56C09B788ED224E613A8B7 /* Components */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -138,6 +144,14 @@
 				13CF8F3C767B77384D48D824 /* Views */,
 			);
 			path = ShengwenNotes;
+			sourceTree = "<group>";
+		};
+		5E56C09B788ED224E613A8B7 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				80B068258A1C9C8EC2375969 /* RecordingButton.swift */,
+			);
+			path = Components;
 			sourceTree = "<group>";
 		};
 		5FEEFF2E80A8BB17C2878CE1 /* Services */ = {
@@ -379,7 +393,9 @@
 				056F237F6106D98B1D719330 /* AudioRecorderProtocol.swift in Sources */,
 				5EBC058F34B16854BADC209D /* CoreDataStack.swift in Sources */,
 				43C4CA74F60C8B61CAE2C074 /* HomeView.swift in Sources */,
+				9E7B42C1EBEE76B100A8DF16 /* LiveTranscriptionView.swift in Sources */,
 				3C3EB82408EB4D7BA9D6A22D /* OpenAIRequest.swift in Sources */,
+				2F198FB81D69F9CFCAA75A41 /* RecordingButton.swift in Sources */,
 				EC4F44F6594F0367009D8D09 /* RecordingSessionRepository.swift in Sources */,
 				80657B8CD9D7D76AB5F74F7B /* ShengwenNotesApp.swift in Sources */,
 				75B94D2A314D8815B1B98DAD /* ShengwenNotesModel.xcdatamodeld in Sources */,
