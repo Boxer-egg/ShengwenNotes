@@ -14,14 +14,22 @@ struct TranscriptionResult: Equatable {
 
 /// 转写服务协议。
 protocol TranscriptionServiceProtocol: AnyObject {
+    /// 当前录音文件 URL，仅当转写过程中写入音频文件时非空。
+    var recordingURL: URL? { get }
+
+    /// 当前录音时长（秒）。
+    var currentTime: TimeInterval { get }
+
     /// 请求语音识别权限。
     /// - Returns: 用户是否授权。
     func requestAuthorization() async -> Bool
 
-    /// 开始实时转写。
-    /// - Parameter locale: 识别语言，默认中文普通话。
+    /// 开始实时转写，可同时将原始音频写入本地文件。
+    /// - Parameters:
+    ///   - locale: 识别语言，默认中文普通话。
+    ///   - audioFileURL: 可选的音频输出文件 URL；传入后会在转写同时写入录音。
     /// - Returns: 转写结果异步流。
-    func startTranscribing(locale: Locale) -> AsyncStream<TranscriptionResult>
+    func startTranscribing(locale: Locale, audioFileURL: URL?) -> AsyncStream<TranscriptionResult>
 
     /// 停止转写。
     func stopTranscribing()

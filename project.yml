@@ -47,3 +47,16 @@ targets:
         GENERATE_INFOPLIST_FILE: YES
         PRODUCT_BUNDLE_IDENTIFIER: com.yourcompany.ShengwenNotes
         SWIFT_VERSION: "5.9"
+  ShengwenNotesUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    deploymentTarget: "16.0"
+    sources:
+      - ShengwenNotesUITests
+    dependencies:
+      - target: ShengwenNotes
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.yourcompany.ShengwenNotesUITests
+        SWIFT_VERSION: "5.9"

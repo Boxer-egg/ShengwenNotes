@@ -1,0 +1,145 @@
+import Foundation
+import Combine
+
+/// 实时转写页展示用片段模型。
+struct TranscriptionSegmentViewModel: Identifiable {
+    let id: UUID
+    let speaker: String
+    let text: String
+    let timeString: String
+}
+
+/// 实时转写页视图模型，负责协调录音、转写、说话人标记与持久化。
+@MainActor
+final class LiveTranscriptionViewModel: ObservableObject {
+    @Published var segments: [TranscriptionSegmentViewModel] = []
+    @Published var isRecording = false
+    @Published var durationText = "00:00"
+    @Published var errorMessage: String?
+
+    private let transcriptionService: TranscriptionServiceProtocol
+    private let speakerService: SpeakerLabelingServiceProtocol
+    private let repository: RecordingSessionRepositoryProtocol
+    private var recordingSession: RecordingSession?
+    private var timer: Timer?
+
+    /// 初始化视图模型。
+    /// - Parameters:
+    ///   - transcriptionService: 转写服务，同时负责音频采集。
+    ///   - speakerService: 说话人标记服务。
+    ///   - repository: 录音会话仓库。
+    init(transcriptionService: TranscriptionServiceProtocol,
+         speakerService: SpeakerLabelingServiceProtocol,
+         repository: RecordingSessionRepositoryProtocol) {
+        self.transcriptionService = transcriptionService
+        self.speakerService = speakerService
+        self.repository = repository
+    }
+
+    /// 开始录音并启动实时转写。
+    func startRecording() async {
+        do {
+            let audioURL = FileManager.default
+                .urls(for: .documentDirectory, in: .userDomainMask)[0]
+                .appendingPathComponent("\(UUID().uuidString).m4a")
+
+            let session = try repository.createSession(
+                title: "录音 \(formattedDate())",
+                audioFileURL: audioURL.path,
+                duration: 0
+            )
+            recordingSession = session
+
+            let stream = transcriptionService.startTranscribing(
+                locale: Locale(identifier: "zh-CN"),
+                audioFileURL: audioURL
+            )
+            isRecording = true
+            startTimer()
+
+            Task { @MainActor [weak self] in
+                for await result in stream {
+                    self?.addSegment(result)
+                }
+            }
+        } catch {
+            errorMessage = (error as? AppError)?.userMessage ?? error.localizedDescription
+        }
+    }
+
+    /// 停止录音并保存会话最终信息。
+    func stopRecording() async {
+        transcriptionService.stopTranscribing()
+        stopTimer()
+        isRecording = false
+
+        if let session = recordingSession {
+            session.duration = transcriptionService.currentTime
+            do {
+                try repository.saveContext()
+            } catch {
+                errorMessage = (error as? AppError)?.userMessage ?? error.localizedDescription
+            }
+        }
+    }
+
+    /// 将指定说话人标签重命名为新名称。
+    /// - Parameters:
+    ///   - oldName: 原标签，如「说话人 1」。
+    ///   - newName: 新名称，如「张三」。
+    func renameSpeaker(_ oldName: String, to newName: String) {
+        guard let session = recordingSession else { return }
+        do {
+            try speakerService.renameSpeaker(from: oldName, to: newName, in: session)
+            updateSegmentsFromSession()
+        } catch {
+            errorMessage = (error as? AppError)?.userMessage ?? error.localizedDescription
+        }
+    }
+
+    private func addSegment(_ result: TranscriptionResult) {
+        guard let session = recordingSession,
+              let context = session.managedObjectContext else { return }
+        let segment = TranscriptionSegment(context: context)
+        segment.id = UUID()
+        segment.text = result.text
+        segment.speakerLabel = result.speakerLabel
+        segment.startTime = result.startTime
+        segment.endTime = result.endTime
+        segment.session = session
+        try? context.save()
+        updateSegmentsFromSession()
+    }
+
+    private func updateSegmentsFromSession() {
+        guard let session = recordingSession,
+              let set = session.segments as? Set<TranscriptionSegment> else { return }
+        segments = set.sorted { $0.startTime < $1.startTime }.map {
+            TranscriptionSegmentViewModel(
+                id: $0.id ?? UUID(),
+                speaker: $0.speakerLabel ?? "未知",
+                text: $0.text ?? "",
+                timeString: formatTime($0.startTime)
+            )
+        }
+    }
+
+    private func startTimer() {
+        timer = Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true) { [weak self] _ in
+            Task { @MainActor in
+                self?.durationText = formatTime(self?.transcriptionService.currentTime ?? 0)
+            }
+        }
+    }
+
+    private func stopTimer() {
+        timer?.invalidate()
+        timer = nil
+    }
+
+    private func formattedDate() -> String {
+        let formatter = DateFormatter()
+        formatter.dateFormat = "yyyy-MM-dd HH:mm"
+        return formatter.string(from: Date())
+    }
+}

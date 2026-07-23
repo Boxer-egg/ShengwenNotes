@@ -9,32 +9,48 @@
 /* Begin PBXBuildFile section */
 		0155EDB863D7102E0B3A2A90 /* AISummaryService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9042657455AAC492E5629F5 /* AISummaryService.swift */; };
 		056F237F6106D98B1D719330 /* AudioRecorderProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99D9BC1CD496840ADB8534F1 /* AudioRecorderProtocol.swift */; };
+		18D4E87B375125E89F65D297 /* ShengwenNotesUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96B49B953B279C2FF2B6FD5D /* ShengwenNotesUITests.swift */; };
 		1D6FB50C1C5D61B0A4EAD6AB /* TranscriptionServiceProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34491AD48070C976A76BE823 /* TranscriptionServiceProtocol.swift */; };
 		2A3DC3940D1F35DE4D0614B7 /* AISummaryServiceProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7329D9B85747B94A2272C749 /* AISummaryServiceProtocol.swift */; };
 		2F198FB81D69F9CFCAA75A41 /* RecordingButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 80B068258A1C9C8EC2375969 /* RecordingButton.swift */; };
 		32591D461E42DE4C9F3B26E2 /* TranscriptionService.swift in Sources */ = {isa = PBXBuildFile; fileRef = B99CD89E99C4D3EBADDB1523 /* TranscriptionService.swift */; };
 		3C3EB82408EB4D7BA9D6A22D /* OpenAIRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA1F64222004FA9269573740 /* OpenAIRequest.swift */; };
+		40A0430A744C0433CF2D00ED /* SummaryCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6EAD72F0AC3A2C6F143AA48B /* SummaryCard.swift */; };
 		43C4CA74F60C8B61CAE2C074 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 865A7DBEB7A05A9B3AC5C563 /* HomeView.swift */; };
 		4D12644F341B2AEB30E451FD /* SpeakerLabelingServiceProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 220BC0BECDC9456B44139333 /* SpeakerLabelingServiceProtocol.swift */; };
 		5EBC058F34B16854BADC209D /* CoreDataStack.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46508677E1C07C825AAB4018 /* CoreDataStack.swift */; };
 		630BF6DA410484B23DD087E4 /* CoreDataTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4067B0C0B1B62B2721E42A5 /* CoreDataTests.swift */; };
 		739F8C56DF677EBE6E62EB44 /* SpeakerLabelingServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9BE37F3D1B4076C9BC73F7D7 /* SpeakerLabelingServiceTests.swift */; };
+		742A022948CD67395722ED94 /* HistoryDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE3D7C44B444CB44D0AA4CC8 /* HistoryDetailView.swift */; };
 		754D383A17C8C27994EFC6BC /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = ED506D7F48F953D7803ADF2A /* Assets.xcassets */; };
 		75B94D2A314D8815B1B98DAD /* ShengwenNotesModel.xcdatamodeld in Sources */ = {isa = PBXBuildFile; fileRef = 8C914BE10208B5EE36586E68 /* ShengwenNotesModel.xcdatamodeld */; };
+		76BFEC151C5A8D32C706BEED /* HistoryListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50B81AADA34C333FEAFF5F98 /* HistoryListView.swift */; };
 		80657B8CD9D7D76AB5F74F7B /* ShengwenNotesApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C5820991F69C4E370A0BAF6 /* ShengwenNotesApp.swift */; };
 		8B0FC3BE8253AF4EF69DF818 /* AppErrorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20859C84D7286E733F3837B1 /* AppErrorTests.swift */; };
 		9E7B42C1EBEE76B100A8DF16 /* LiveTranscriptionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 25E43DD597628A7735EF59DE /* LiveTranscriptionView.swift */; };
+		A579469D44848DE949E15929 /* LiveTranscriptionViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBBF54A65C8D0E63188A13F4 /* LiveTranscriptionViewModel.swift */; };
+		AC0FC522F926A5BE36B17A88 /* TranscriptionBubble.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4667BA207396563200D48DE0 /* TranscriptionBubble.swift */; };
 		B8333B0E13AF00BDBF079371 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = E5AC415FCD07595464ED638F /* Preview Assets.xcassets */; };
 		BE3ECD37E9327CCFD5FB5FF6 /* TranscriptionServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 474C35B445011BDB15F58334 /* TranscriptionServiceTests.swift */; };
 		C909FD3B646767123EE44694 /* AppError.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C3E65BA83BA3C532EE2307B /* AppError.swift */; };
+		CB9FDBD5B75B02966C4398B2 /* TimeFormatter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E9371B7C500B5F5DBED5B55 /* TimeFormatter.swift */; };
 		DF8BA528AC46B962E92D9E8F /* SpeakerLabelingService.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8FE6F026335A7C03DC78ADA /* SpeakerLabelingService.swift */; };
 		DFB85211E2F2F0E0221D6BAF /* AudioRecorderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4FD7A98D2DBBF635B16FAF2 /* AudioRecorderTests.swift */; };
 		E22B26382CDEAFA0CE33B31A /* AudioRecorder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9ECA98378C1C585D4B2D4A12 /* AudioRecorder.swift */; };
+		E45D35D919309E08263D6BA6 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4D0BA57054229D5BF983349 /* SettingsView.swift */; };
 		EB40FF01B0733974C4373B2F /* AISummaryServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 926C75BA93BB38905A77C558 /* AISummaryServiceTests.swift */; };
 		EC4F44F6594F0367009D8D09 /* RecordingSessionRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 53F9A5CD1AFF4488C376A683 /* RecordingSessionRepository.swift */; };
+		F55A5907131191C2A88F8B98 /* Keychain.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5722B4D167FC1A1E80F416F0 /* Keychain.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
+		12FE1D73439723734335F3DB /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 0254B66F7B410DA8C2952571 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A7ECBB86B21821FF06A6EA53;
+			remoteInfo = ShengwenNotes;
+		};
 		FA82D1F06780E0D84BF91D20 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 0254B66F7B410DA8C2952571 /* Project object */;
@@ -52,35 +68,49 @@
 		34491AD48070C976A76BE823 /* TranscriptionServiceProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TranscriptionServiceProtocol.swift; sourceTree = "<group>"; };
 		35AF8820412024EF873BB65C /* ShengwenNotes.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = ShengwenNotes.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		46508677E1C07C825AAB4018 /* CoreDataStack.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoreDataStack.swift; sourceTree = "<group>"; };
+		4667BA207396563200D48DE0 /* TranscriptionBubble.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TranscriptionBubble.swift; sourceTree = "<group>"; };
 		474C35B445011BDB15F58334 /* TranscriptionServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TranscriptionServiceTests.swift; sourceTree = "<group>"; };
+		50B81AADA34C333FEAFF5F98 /* HistoryListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryListView.swift; sourceTree = "<group>"; };
 		53F9A5CD1AFF4488C376A683 /* RecordingSessionRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecordingSessionRepository.swift; sourceTree = "<group>"; };
+		5722B4D167FC1A1E80F416F0 /* Keychain.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Keychain.swift; sourceTree = "<group>"; };
 		576170F8E94B4E8FD5D6A02A /* ShengwenNotes.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = ShengwenNotes.entitlements; sourceTree = "<group>"; };
 		6C3E65BA83BA3C532EE2307B /* AppError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppError.swift; sourceTree = "<group>"; };
+		6EAD72F0AC3A2C6F143AA48B /* SummaryCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SummaryCard.swift; sourceTree = "<group>"; };
 		7329D9B85747B94A2272C749 /* AISummaryServiceProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AISummaryServiceProtocol.swift; sourceTree = "<group>"; };
+		741E319E517FDEDC63656B7E /* ShengwenNotesUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = ShengwenNotesUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		80B068258A1C9C8EC2375969 /* RecordingButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecordingButton.swift; sourceTree = "<group>"; };
 		865A7DBEB7A05A9B3AC5C563 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
 		926C75BA93BB38905A77C558 /* AISummaryServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AISummaryServiceTests.swift; sourceTree = "<group>"; };
+		96B49B953B279C2FF2B6FD5D /* ShengwenNotesUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShengwenNotesUITests.swift; sourceTree = "<group>"; };
 		99D9BC1CD496840ADB8534F1 /* AudioRecorderProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioRecorderProtocol.swift; sourceTree = "<group>"; };
 		9BE37F3D1B4076C9BC73F7D7 /* SpeakerLabelingServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeakerLabelingServiceTests.swift; sourceTree = "<group>"; };
+		9E9371B7C500B5F5DBED5B55 /* TimeFormatter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimeFormatter.swift; sourceTree = "<group>"; };
 		9ECA98378C1C585D4B2D4A12 /* AudioRecorder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioRecorder.swift; sourceTree = "<group>"; };
 		A4067B0C0B1B62B2721E42A5 /* CoreDataTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoreDataTests.swift; sourceTree = "<group>"; };
+		AE3D7C44B444CB44D0AA4CC8 /* HistoryDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryDetailView.swift; sourceTree = "<group>"; };
 		B8FE6F026335A7C03DC78ADA /* SpeakerLabelingService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeakerLabelingService.swift; sourceTree = "<group>"; };
 		B99CD89E99C4D3EBADDB1523 /* TranscriptionService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TranscriptionService.swift; sourceTree = "<group>"; };
 		BA1F64222004FA9269573740 /* OpenAIRequest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpenAIRequest.swift; sourceTree = "<group>"; };
 		C4FD7A98D2DBBF635B16FAF2 /* AudioRecorderTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioRecorderTests.swift; sourceTree = "<group>"; };
 		CB5239FA02C632264CC171DF /* ShengwenNotesTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = ShengwenNotesTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		CBA58F64A66D5444875E719E /* ShengwenNotesModel.xcdatamodel */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcdatamodel; path = ShengwenNotesModel.xcdatamodel; sourceTree = "<group>"; };
+		E4D0BA57054229D5BF983349 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		E5AC415FCD07595464ED638F /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
 		ED506D7F48F953D7803ADF2A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		F9042657455AAC492E5629F5 /* AISummaryService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AISummaryService.swift; sourceTree = "<group>"; };
+		FBBF54A65C8D0E63188A13F4 /* LiveTranscriptionViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveTranscriptionViewModel.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
 		13CF8F3C767B77384D48D824 /* Views */ = {
 			isa = PBXGroup;
 			children = (
+				AE3D7C44B444CB44D0AA4CC8 /* HistoryDetailView.swift */,
+				50B81AADA34C333FEAFF5F98 /* HistoryListView.swift */,
 				865A7DBEB7A05A9B3AC5C563 /* HomeView.swift */,
 				25E43DD597628A7735EF59DE /* LiveTranscriptionView.swift */,
+				FBBF54A65C8D0E63188A13F4 /* LiveTranscriptionViewModel.swift */,
+				E4D0BA57054229D5BF983349 /* SettingsView.swift */,
 				5E56C09B788ED224E613A8B7 /* Components */,
 			);
 			path = Views;
@@ -94,6 +124,14 @@
 			path = Errors;
 			sourceTree = "<group>";
 		};
+		201DE7C6B9392925E5048D7C /* Security */ = {
+			isa = PBXGroup;
+			children = (
+				5722B4D167FC1A1E80F416F0 /* Keychain.swift */,
+			);
+			path = Security;
+			sourceTree = "<group>";
+		};
 		209B4652AC6AA2B8716A7DA3 /* AI */ = {
 			isa = PBXGroup;
 			children = (
@@ -104,11 +142,21 @@
 			path = AI;
 			sourceTree = "<group>";
 		};
+		233CAAD1AA23115887F40299 /* ShengwenNotesUITests */ = {
+			isa = PBXGroup;
+			children = (
+				96B49B953B279C2FF2B6FD5D /* ShengwenNotesUITests.swift */,
+			);
+			path = ShengwenNotesUITests;
+			sourceTree = "<group>";
+		};
 		346D3A6D8E9B2534774A0687 /* Core */ = {
 			isa = PBXGroup;
 			children = (
 				1911C1B96D5FB6A504EC4088 /* Errors */,
 				A746223C39E9C81377E64C29 /* Persistence */,
+				201DE7C6B9392925E5048D7C /* Security */,
+				A4F9250220C41BD512A3EA41 /* Utilities */,
 			);
 			path = Core;
 			sourceTree = "<group>";
@@ -150,6 +198,8 @@
 			isa = PBXGroup;
 			children = (
 				80B068258A1C9C8EC2375969 /* RecordingButton.swift */,
+				6EAD72F0AC3A2C6F143AA48B /* SummaryCard.swift */,
+				4667BA207396563200D48DE0 /* TranscriptionBubble.swift */,
 			);
 			path = Components;
 			sourceTree = "<group>";
@@ -197,6 +247,14 @@
 			path = "Preview Content";
 			sourceTree = "<group>";
 		};
+		A4F9250220C41BD512A3EA41 /* Utilities */ = {
+			isa = PBXGroup;
+			children = (
+				9E9371B7C500B5F5DBED5B55 /* TimeFormatter.swift */,
+			);
+			path = Utilities;
+			sourceTree = "<group>";
+		};
 		A654AEDDC7FEA04C26675233 /* Audio */ = {
 			isa = PBXGroup;
 			children = (
@@ -237,6 +295,7 @@
 			children = (
 				558ADE50BD11F0A4E5A3D9EA /* ShengwenNotes */,
 				E2864082270D118816A7E89B /* ShengwenNotesTests */,
+				233CAAD1AA23115887F40299 /* ShengwenNotesUITests */,
 				E711B3142D29D79D009A3C5C /* Products */,
 			);
 			sourceTree = "<group>";
@@ -282,6 +341,7 @@
 			children = (
 				35AF8820412024EF873BB65C /* ShengwenNotes.app */,
 				CB5239FA02C632264CC171DF /* ShengwenNotesTests.xctest */,
+				741E319E517FDEDC63656B7E /* ShengwenNotesUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -289,6 +349,24 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		6FE413C48120A1C4175F02CD /* ShengwenNotesUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 2C7BEAAB4FC54E2189956271 /* Build configuration list for PBXNativeTarget "ShengwenNotesUITests" */;
+			buildPhases = (
+				9D6957B78B281C05D8F8471B /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				A1B895124FDB36D9E7BCF651 /* PBXTargetDependency */,
+			);
+			name = ShengwenNotesUITests;
+			packageProductDependencies = (
+			);
+			productName = ShengwenNotesUITests;
+			productReference = 741E319E517FDEDC63656B7E /* ShengwenNotesUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
 		A7ECBB86B21821FF06A6EA53 /* ShengwenNotes */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 796473FC7E43B7A85F165F52 /* Build configuration list for PBXNativeTarget "ShengwenNotes" */;
@@ -334,6 +412,9 @@
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 1430;
 				TargetAttributes = {
+					6FE413C48120A1C4175F02CD = {
+						TestTargetID = A7ECBB86B21821FF06A6EA53;
+					};
 				};
 			};
 			buildConfigurationList = 588D6E607E0A1D360EC0F688 /* Build configuration list for PBXProject "ShengwenNotes" */;
@@ -352,6 +433,7 @@
 			targets = (
 				A7ECBB86B21821FF06A6EA53 /* ShengwenNotes */,
 				DD1D577A608D1401BC2BEBC1 /* ShengwenNotesTests */,
+				6FE413C48120A1C4175F02CD /* ShengwenNotesUITests */,
 			);
 		};
 /* End PBXProject section */
@@ -382,6 +464,14 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		9D6957B78B281C05D8F8471B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				18D4E87B375125E89F65D297 /* ShengwenNotesUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		F391722CA72BCFDB1F36B8B0 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -392,15 +482,23 @@
 				E22B26382CDEAFA0CE33B31A /* AudioRecorder.swift in Sources */,
 				056F237F6106D98B1D719330 /* AudioRecorderProtocol.swift in Sources */,
 				5EBC058F34B16854BADC209D /* CoreDataStack.swift in Sources */,
+				742A022948CD67395722ED94 /* HistoryDetailView.swift in Sources */,
+				76BFEC151C5A8D32C706BEED /* HistoryListView.swift in Sources */,
 				43C4CA74F60C8B61CAE2C074 /* HomeView.swift in Sources */,
+				F55A5907131191C2A88F8B98 /* Keychain.swift in Sources */,
 				9E7B42C1EBEE76B100A8DF16 /* LiveTranscriptionView.swift in Sources */,
+				A579469D44848DE949E15929 /* LiveTranscriptionViewModel.swift in Sources */,
 				3C3EB82408EB4D7BA9D6A22D /* OpenAIRequest.swift in Sources */,
 				2F198FB81D69F9CFCAA75A41 /* RecordingButton.swift in Sources */,
 				EC4F44F6594F0367009D8D09 /* RecordingSessionRepository.swift in Sources */,
+				E45D35D919309E08263D6BA6 /* SettingsView.swift in Sources */,
 				80657B8CD9D7D76AB5F74F7B /* ShengwenNotesApp.swift in Sources */,
 				75B94D2A314D8815B1B98DAD /* ShengwenNotesModel.xcdatamodeld in Sources */,
 				DF8BA528AC46B962E92D9E8F /* SpeakerLabelingService.swift in Sources */,
 				4D12644F341B2AEB30E451FD /* SpeakerLabelingServiceProtocol.swift in Sources */,
+				40A0430A744C0433CF2D00ED /* SummaryCard.swift in Sources */,
+				CB9FDBD5B75B02966C4398B2 /* TimeFormatter.swift in Sources */,
+				AC0FC522F926A5BE36B17A88 /* TranscriptionBubble.swift in Sources */,
 				32591D461E42DE4C9F3B26E2 /* TranscriptionService.swift in Sources */,
 				1D6FB50C1C5D61B0A4EAD6AB /* TranscriptionServiceProtocol.swift in Sources */,
 			);
@@ -413,6 +511,11 @@
 			isa = PBXTargetDependency;
 			target = A7ECBB86B21821FF06A6EA53 /* ShengwenNotes */;
 			targetProxy = FA82D1F06780E0D84BF91D20 /* PBXContainerItemProxy */;
+		};
+		A1B895124FDB36D9E7BCF651 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A7ECBB86B21821FF06A6EA53 /* ShengwenNotes */;
+			targetProxy = 12FE1D73439723734335F3DB /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -443,6 +546,44 @@
 				SDKROOT = iphoneos;
 				SWIFT_VERSION = 5.9;
 				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		98A4DF658F55A9521E06FD86 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.yourcompany.ShengwenNotesUITests;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = ShengwenNotes;
+			};
+			name = Release;
+		};
+		B5052AC0DDB76F1DACECB918 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.yourcompany.ShengwenNotesUITests;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = ShengwenNotes;
 			};
 			name = Debug;
 		};
@@ -633,6 +774,15 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		2C7BEAAB4FC54E2189956271 /* Build configuration list for PBXNativeTarget "ShengwenNotesUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B5052AC0DDB76F1DACECB918 /* Debug */,
+				98A4DF658F55A9521E06FD86 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
 		588D6E607E0A1D360EC0F688 /* Build configuration list for PBXProject "ShengwenNotes" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (

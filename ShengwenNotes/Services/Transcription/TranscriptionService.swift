@@ -2,11 +2,23 @@ import Speech
 import AVFoundation
 
 /// 基于 iOS `Speech` 框架的端侧实时转写实现。
+///
+/// 通过单一 `AVAudioEngine` 捕获麦克风数据，可同时 feeding `SFSpeechAudioBufferRecognitionRequest`
+/// 与写入本地 `AVAudioFile`，从而避免与 `AVAudioRecorder` 争抢音频输入。
 final class TranscriptionService: NSObject, TranscriptionServiceProtocol {
     private var speechRecognizer: SFSpeechRecognizer?
     private var recognitionRequest: SFSpeechAudioBufferRecognitionRequest?
     private var recognitionTask: SFSpeechRecognitionTask?
     private let audioEngine = AVAudioEngine()
+    private var audioFile: AVAudioFile?
+    private var recordingStartTime: Date?
+
+    private(set) var recordingURL: URL?
+
+    var currentTime: TimeInterval {
+        guard let start = recordingStartTime else { return 0 }
+        return Date().timeIntervalSince(start)
+    }
 
     func requestAuthorization() async -> Bool {
         await withCheckedContinuation { continuation in
@@ -16,11 +28,20 @@ final class TranscriptionService: NSObject, TranscriptionServiceProtocol {
         }
     }
 
-    func startTranscribing(locale: Locale = Locale(identifier: "zh-CN")) -> AsyncStream<TranscriptionResult> {
+    func startTranscribing(locale: Locale = Locale(identifier: "zh-CN"), audioFileURL: URL? = nil) -> AsyncStream<TranscriptionResult> {
         AsyncStream { continuation in
             Task {
                 let authorized = await self.requestAuthorization()
                 guard authorized else {
+                    continuation.finish()
+                    return
+                }
+
+                do {
+                    let session = AVAudioSession.sharedInstance()
+                    try session.setCategory(.playAndRecord, mode: .default, options: [.defaultToSpeaker])
+                    try session.setActive(true)
+                } catch {
                     continuation.finish()
                     return
                 }
@@ -35,22 +56,42 @@ final class TranscriptionService: NSObject, TranscriptionServiceProtocol {
                 }
                 self.recognitionRequest = request
 
+                if let url = audioFileURL {
+                    self.recordingURL = url
+                    do {
+                        self.audioFile = try AVAudioFile(forWriting: url, settings: self.audioEngine.inputNode.outputFormat(forBus: 0).settings)
+                    } catch {
+                        // 写入文件失败不影响转写，仅记录放弃录音。
+                        self.recordingURL = nil
+                    }
+                }
+
                 let inputNode = self.audioEngine.inputNode
                 let recordingFormat = inputNode.outputFormat(forBus: 0)
-                inputNode.installTap(onBus: 0, bufferSize: 1024, format: recordingFormat) { buffer, _ in
+                inputNode.installTap(onBus: 0, bufferSize: 1024, format: recordingFormat) { [weak self] buffer, _ in
                     request.append(buffer)
+
+                    if let audioFile = self?.audioFile {
+                        try? audioFile.write(from: buffer)
+                    }
                 }
 
                 self.audioEngine.prepare()
-                try? self.audioEngine.start()
+                do {
+                    try self.audioEngine.start()
+                } catch {
+                    continuation.finish()
+                    return
+                }
 
-                let startTime = Date().timeIntervalSince1970
+                self.recordingStartTime = Date()
+                let startTimestamp = self.recordingStartTime?.timeIntervalSince1970 ?? Date().timeIntervalSince1970
                 self.recognitionTask = self.speechRecognizer?.recognitionTask(with: request) { result, error in
                     if let result = result {
                         let segment = TranscriptionResult(
                             text: result.bestTranscription.formattedString,
                             speakerLabel: "说话人 1",
-                            startTime: startTime,
+                            startTime: startTimestamp,
                             endTime: Date().timeIntervalSince1970
                         )
                         continuation.yield(segment)
@@ -70,6 +111,13 @@ final class TranscriptionService: NSObject, TranscriptionServiceProtocol {
         recognitionRequest = nil
         audioEngine.stop()
         audioEngine.inputNode.removeTap(onBus: 0)
+        audioFile = nil
+        recordingStartTime = nil
+        do {
+            try AVAudioSession.sharedInstance().setActive(false)
+        } catch {
+            // 忽略清理阶段的音频会话错误。
+        }
     }
 }
 
