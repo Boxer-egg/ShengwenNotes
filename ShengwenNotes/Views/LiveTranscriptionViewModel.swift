@@ -13,6 +13,8 @@ struct TranscriptionSegmentViewModel: Identifiable {
 @MainActor
 final class LiveTranscriptionViewModel: ObservableObject {
     @Published var segments: [TranscriptionSegmentViewModel] = []
+    /// 当前句子的中间识别结果，仅用于界面实时刷新，不入库。
+    @Published var partialSegment: TranscriptionSegmentViewModel?
     @Published var isRecording = false
     @Published var durationText = "00:00"
     @Published var errorMessage: String?
@@ -22,6 +24,8 @@ final class LiveTranscriptionViewModel: ObservableObject {
     private let repository: RecordingSessionRepositoryProtocol
     private var recordingSession: RecordingSession?
     private var timer: Timer?
+    /// 最近一条中间识别结果，停止录音时用于兜底落库。
+    private var lastPartialResult: TranscriptionResult?
 
     /// 初始化视图模型。
     /// - Parameters:
@@ -69,12 +73,21 @@ final class LiveTranscriptionViewModel: ObservableObject {
 
     /// 停止录音并保存会话最终信息。
     func stopRecording() async {
+        // 先取时长：stopTranscribing 会重置内部计时起点。
+        let finalDuration = transcriptionService.currentTime
         transcriptionService.stopTranscribing()
         stopTimer()
         isRecording = false
 
+        // 停止时最后一句可能只有中间结果，需落库避免丢失。
+        if let partial = lastPartialResult, !partial.text.isEmpty {
+            persistSegment(partial)
+            partialSegment = nil
+            lastPartialResult = nil
+        }
+
         if let session = recordingSession {
-            session.duration = transcriptionService.currentTime
+            session.duration = finalDuration
             do {
                 try repository.saveContext()
             } catch {
@@ -98,6 +111,25 @@ final class LiveTranscriptionViewModel: ObservableObject {
     }
 
     private func addSegment(_ result: TranscriptionResult) {
+        guard !result.text.isEmpty else { return }
+        if result.isFinal {
+            persistSegment(result)
+            partialSegment = nil
+            lastPartialResult = nil
+        } else {
+            // 中间结果只刷新界面，避免同一句话被重复入库。
+            lastPartialResult = result
+            partialSegment = TranscriptionSegmentViewModel(
+                id: UUID(),
+                speaker: result.speakerLabel,
+                text: result.text,
+                timeString: formatTime(result.startTime)
+            )
+        }
+    }
+
+    /// 将一条最终识别结果写入 Core Data 并刷新列表。
+    private func persistSegment(_ result: TranscriptionResult) {
         guard let session = recordingSession,
               let context = session.managedObjectContext else { return }
         let segment = TranscriptionSegment(context: context)

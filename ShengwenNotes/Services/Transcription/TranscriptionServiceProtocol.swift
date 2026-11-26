@@ -6,10 +6,20 @@ struct TranscriptionResult: Equatable {
     let text: String
     /// 说话人标签，MVP 中默认固定为「说话人 1」。
     let speakerLabel: String
-    /// 在录音中的开始时间（秒）。
+    /// 在录音中的开始时间（秒，相对录音起点）。
     let startTime: TimeInterval
-    /// 在录音中的结束时间（秒）。
+    /// 在录音中的结束时间（秒，相对录音起点）。
     let endTime: TimeInterval
+    /// 是否为最终结果。中间结果仅用于界面实时刷新，不应持久化。
+    let isFinal: Bool
+
+    init(text: String, speakerLabel: String, startTime: TimeInterval, endTime: TimeInterval, isFinal: Bool = true) {
+        self.text = text
+        self.speakerLabel = speakerLabel
+        self.startTime = startTime
+        self.endTime = endTime
+        self.isFinal = isFinal
+    }
 }
 
 /// 转写服务协议。

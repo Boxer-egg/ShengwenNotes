@@ -84,15 +84,18 @@ final class TranscriptionService: NSObject, TranscriptionServiceProtocol {
                     return
                 }
 
-                self.recordingStartTime = Date()
-                let startTimestamp = self.recordingStartTime?.timeIntervalSince1970 ?? Date().timeIntervalSince1970
+                let start = Date()
+                self.recordingStartTime = start
                 self.recognitionTask = self.speechRecognizer?.recognitionTask(with: request) { result, error in
                     if let result = result {
+                        // 存相对录音起点的偏移量（秒），UI 才能正确格式化为 mm:ss。
+                        let elapsed = Date().timeIntervalSince(start)
                         let segment = TranscriptionResult(
                             text: result.bestTranscription.formattedString,
                             speakerLabel: "说话人 1",
-                            startTime: startTimestamp,
-                            endTime: Date().timeIntervalSince1970
+                            startTime: elapsed,
+                            endTime: elapsed,
+                            isFinal: result.isFinal
                         )
                         continuation.yield(segment)
                     }

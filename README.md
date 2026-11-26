@@ -1,0 +1,69 @@
+# 声文笔记 ShengwenNotes
+
+iOS 实时录音转写笔记应用：录音的同时将语音实时转为文字，支持说话人标记与重命名、一键 AI 总结（关键词 + 待办事项），并可把待办直接写入系统提醒事项。
+
+## 功能特性
+
+- **实时录音转写**：基于 Speech 框架端侧识别（中文普通话），录音与转写共用一路音频流，转写文字实时上屏
+- **说话人标记**：对话按说话人分气泡展示，点击说话人可重命名（如「说话人 1」→「张三」）
+- **历史记录**：录音会话持久化（Core Data），支持查看完整对话稿、滑动删除
+- **AI 一键总结**：调用 OpenAI 兼容 API 提取关键词与待办事项，API Key 存于系统钥匙串
+- **提醒事项联动**：待办事项一键写入系统提醒（EventKit）
+- **隐私优先**：语音识别与音频文件均在设备本地处理，仅总结时的文本会发送到你指定的 AI 服务商
+
+## 技术栈
+
+| 模块 | 实现 |
+|------|------|
+| UI | SwiftUI（iOS 16+） |
+| 语音识别 | Speech（`SFSpeechRecognizer`，端侧识别） |
+| 音频采集 | AVFoundation（`AVAudioEngine` 同时喂识别请求与写 m4a 文件） |
+| 持久化 | Core Data |
+| AI 总结 | OpenAI 兼容 Chat Completions API（URLSession） |
+| 密钥存储 | Keychain |
+| 工程管理 | XcodeGen（`project.yml`） |
+
+## 构建运行
+
+前置条件：Xcode 15+、iOS 16+ 真机或模拟器（语音识别建议真机）。
+
+```bash
+# 如修改了 project.yml，重新生成工程（需 brew install xcodegen）
+xcodegen generate
+
+# 打开工程
+open ShengwenNotes.xcodeproj
+```
+
+或直接命令行构建：
+
+```bash
+xcodebuild -project ShengwenNotes.xcodeproj -scheme ShengwenNotes \
+  -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO build
+```
+
+## 使用说明
+
+1. **设置页**填入 AI 的 API Key / Base URL / 模型名称（不配置则仅无 AI 总结功能）
+2. **首页**点击「开始实时聆听」，授权麦克风与语音识别权限后开始录音转写
+3. 点击气泡中的说话人名称可重命名；点击「结束录音」保存会话
+4. **历史页**查看对话稿，点「一键总结」生成关键词与待办，待办可加入系统提醒
+
+## 目录结构
+
+```
+ShengwenNotes/
+├── Core/               # 错误定义、Core Data 栈、Keychain、工具函数
+├── Services/           # 转写 / 录音 / 说话人标记 / AI 总结服务（协议 + 实现）
+├── Views/              # 首页、实时转写、历史列表/详情、设置及各组件
+└── ShengwenNotesApp.swift
+ShengwenNotesTests/     # 单元测试（服务层与持久层）
+```
+
+## 权限说明
+
+| 权限 | 用途 |
+|------|------|
+| 麦克风 | 录音与实时转写 |
+| 语音识别 | 设备端语音转文字 |
+| 提醒事项 | 将 AI 提取的待办写入系统提醒 |

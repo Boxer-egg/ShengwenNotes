@@ -28,6 +28,14 @@ struct LiveTranscriptionView: View {
         .sheet(item: $renameTarget) { target in
             renameSheet(target: target)
         }
+        // 录音中禁止下滑手势关闭，防止录音泄漏、数据丢失。
+        .interactiveDismissDisabled(viewModel.isRecording)
+        .onDisappear {
+            // 兜底：无论何种方式离开页面，都要停止录音并保存会话。
+            if viewModel.isRecording {
+                Task { await viewModel.stopRecording() }
+            }
+        }
     }
 
     private var mainContent: some View {
@@ -67,6 +75,16 @@ struct LiveTranscriptionView: View {
             LazyVStack(spacing: 12) {
                 ForEach(viewModel.segments) { segment in
                     segmentRow(for: segment)
+                }
+                if let partial = viewModel.partialSegment {
+                    TranscriptionBubble(
+                        speaker: partial.speaker,
+                        text: partial.text,
+                        timeString: partial.timeString,
+                        onRename: {}
+                    )
+                    .opacity(0.6)
+                    .accessibilityLabel("正在识别：\(partial.text)")
                 }
             }
             .padding()

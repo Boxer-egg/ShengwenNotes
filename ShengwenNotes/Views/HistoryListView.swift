@@ -49,7 +49,8 @@ final class HistoryListViewModel: ObservableObject {
     }
 
     func deleteSession(at offsets: IndexSet) {
-        for index in offsets {
+        // 倒序删除，避免删除靠前元素后后续索引前移导致越界。
+        for index in offsets.sorted(by: >) {
             let session = sessions[index]
             do {
                 try repository.deleteSession(session)
