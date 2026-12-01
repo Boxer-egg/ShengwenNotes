@@ -47,4 +47,29 @@ final class CoreDataTests: XCTestCase {
         let sessions = try repository.fetchAllSessions()
         XCTAssertEqual(sessions.count, 0)
     }
+
+    func testSearchSessionsMatchesTitleAndSegmentText() throws {
+        let context = repository.context
+
+        let sessionA = try repository.createSession(title: "产品评审会", audioFileURL: "/tmp/a.m4a", duration: 60)
+        let segment = TranscriptionSegment(context: context)
+        segment.id = UUID()
+        segment.text = "预算下周确认"
+        segment.speakerLabel = "说话人 1"
+        segment.session = sessionA
+
+        _ = try repository.createSession(title: "周报讨论", audioFileURL: "/tmp/b.m4a", duration: 30)
+        try repository.saveContext()
+
+        // 匹配标题
+        XCTAssertEqual(try repository.searchSessions(matching: "评审").count, 1)
+        // 匹配片段文本
+        let bySegment = try repository.searchSessions(matching: "预算")
+        XCTAssertEqual(bySegment.count, 1)
+        XCTAssertEqual(bySegment.first?.title, "产品评审会")
+        // 无匹配
+        XCTAssertEqual(try repository.searchSessions(matching: "不存在的词").count, 0)
+        // 空搜索词返回全部
+        XCTAssertEqual(try repository.searchSessions(matching: "  ").count, 2)
+    }
 }

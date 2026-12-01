@@ -15,7 +15,6 @@ struct LiveTranscriptionView: View {
     )
     @Environment(\.dismiss) private var dismiss
     @State private var renameTarget: RenameSheetItem?
-    @State private var newSpeakerName = ""
     @State private var showingError = false
 
     var body: some View {
@@ -26,7 +25,12 @@ struct LiveTranscriptionView: View {
             await viewModel.startRecording()
         }
         .sheet(item: $renameTarget) { target in
-            renameSheet(target: target)
+            SpeakerRenameSheet(
+                originalName: target.originalName,
+                existingNames: speakerNames
+            ) { newName in
+                viewModel.renameSpeaker(target.originalName, to: newName)
+            }
         }
         // 录音中禁止下滑手势关闭，防止录音泄漏、数据丢失。
         .interactiveDismissDisabled(viewModel.isRecording)
@@ -120,6 +124,12 @@ struct LiveTranscriptionView: View {
         .padding()
     }
 
+    /// 当前会话中出现过的所有说话人名称（去重、按出现顺序）。
+    private var speakerNames: [String] {
+        var seen = Set<String>()
+        return viewModel.segments.map { $0.speaker }.filter { seen.insert($0).inserted }
+    }
+
     private func segmentRow(for segment: TranscriptionSegmentViewModel) -> some View {
         TranscriptionBubble(
             speaker: segment.speaker,
@@ -127,29 +137,8 @@ struct LiveTranscriptionView: View {
             timeString: segment.timeString,
             onRename: {
                 renameTarget = RenameSheetItem(originalName: segment.speaker)
-                newSpeakerName = segment.speaker
             }
         )
-    }
-
-    private func renameSheet(target: RenameSheetItem) -> some View {
-        NavigationStack {
-            Form {
-                TextField("说话人名称", text: $newSpeakerName)
-            }
-            .navigationTitle("重命名说话人")
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button("取消") { renameTarget = nil }
-                }
-                ToolbarItem(placement: .confirmationAction) {
-                    Button("保存") {
-                        viewModel.renameSpeaker(target.originalName, to: newSpeakerName)
-                        renameTarget = nil
-                    }
-                }
-            }
-        }
     }
 
     private func stopAndDismiss() {

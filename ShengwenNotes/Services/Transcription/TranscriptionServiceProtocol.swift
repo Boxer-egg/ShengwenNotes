@@ -30,6 +30,10 @@ protocol TranscriptionServiceProtocol: AnyObject {
     /// 当前录音时长（秒）。
     var currentTime: TimeInterval { get }
 
+    /// 实时转写是否可用。为 `false` 时表示本次仅录音（如语音识别未授权），
+    /// 音频仍会正常写入文件，可事后补转写。
+    var isTranscriptionActive: Bool { get }
+
     /// 请求语音识别权限。
     /// - Returns: 用户是否授权。
     func requestAuthorization() async -> Bool
@@ -44,4 +48,12 @@ protocol TranscriptionServiceProtocol: AnyObject {
 
     /// 停止转写。
     func stopTranscribing()
+
+    /// 转写已有的音频文件（导入的录音或补转写）。
+    /// - Parameters:
+    ///   - url: 音频文件 URL。
+    ///   - locale: 识别语言，默认中文普通话。
+    /// - Returns: 转写结果异步流；最终结果按语句切分为多条 `isFinal` 结果。
+    /// - Throws: 权限被拒或文件不可读时抛出 `AppError`。
+    func transcribeAudioFile(at url: URL, locale: Locale) async throws -> AsyncThrowingStream<TranscriptionResult, Error>
 }

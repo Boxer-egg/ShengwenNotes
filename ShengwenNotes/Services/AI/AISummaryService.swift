@@ -29,7 +29,11 @@ final class AISummaryService: AISummaryServiceProtocol {
         let request = OpenAIChatRequest(
             model: model,
             messages: [
-                OpenAIChatMessage(role: "system", content: "你是一个会议纪要助手。请从对话中提取关键词和待办事项，使用 JSON 格式返回：{\"keywords\": [\"...\"], \"todos\": [\"...\"]}。只返回 JSON，不要其他内容。"),
+                OpenAIChatMessage(role: "system", content: """
+                你是一个会议纪要助手。用户会给你带行号的对话记录。请提取关键词和待办事项，使用 JSON 格式返回：
+                {"keywords":[{"text":"关键词","refs":[相关行号]}],"todos":[{"task":"待办内容","assignee":"负责人或null","due":"截止时间或null","refs":[相关行号]}]}
+                refs 为对话记录的行号（从 1 开始），用于定位出处；无法确定时返回空数组。只返回 JSON，不要其他内容。
+                """),
                 OpenAIChatMessage(role: "user", content: prompt)
             ],
             temperature: 0.3
@@ -90,6 +94,7 @@ final class AISummaryService: AISummaryServiceProtocol {
         "请从以下对话中提取关键词和待办事项：\n\n\(transcript)"
     }
 
+    /// 解析 AI 返回的 JSON，兼容结构化对象与旧的纯字符串数组两种格式。
     private func parseSummary(_ content: String) throws -> SummaryResult {
         var trimmed = content.trimmingCharacters(in: .whitespacesAndNewlines)
         if trimmed.hasPrefix("```json") {
@@ -104,13 +109,31 @@ final class AISummaryService: AISummaryServiceProtocol {
         trimmed = trimmed.trimmingCharacters(in: .whitespacesAndNewlines)
 
         guard let data = trimmed.data(using: .utf8),
-              let json = try? JSONSerialization.jsonObject(with: data) as? [String: [String]] else {
+              let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any] else {
             throw AppError.aiResponseInvalid
         }
 
-        return SummaryResult(
-            keywords: json["keywords"] ?? [],
-            todos: json["todos"] ?? []
-        )
+        let keywords = (json["keywords"] as? [Any] ?? []).compactMap { item -> SummaryKeyword? in
+            if let text = item as? String {
+                return SummaryKeyword(text: text, refs: [])
+            }
+            guard let dict = item as? [String: Any], let text = dict["text"] as? String else { return nil }
+            return SummaryKeyword(text: text, refs: dict["refs"] as? [Int] ?? [])
+        }
+
+        let todos = (json["todos"] as? [Any] ?? []).compactMap { item -> ActionItem? in
+            if let text = item as? String {
+                return ActionItem(task: text, assignee: nil, due: nil, refs: [])
+            }
+            guard let dict = item as? [String: Any], let task = dict["task"] as? String else { return nil }
+            return ActionItem(
+                task: task,
+                assignee: dict["assignee"] as? String,
+                due: dict["due"] as? String,
+                refs: dict["refs"] as? [Int] ?? []
+            )
+        }
+
+        return SummaryResult(keywords: keywords, todos: todos)
     }
 }

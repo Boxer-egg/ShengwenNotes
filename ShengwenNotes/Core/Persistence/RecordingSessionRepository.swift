@@ -16,6 +16,12 @@ protocol RecordingSessionRepositoryProtocol {
     /// - Throws: Core Data 查询错误。
     func fetchAllSessions() throws -> [RecordingSession]
 
+    /// 全文搜索：匹配会话标题或任一对话片段文本。
+    /// - Parameter query: 搜索关键词（大小写不敏感）。
+    /// - Returns: 匹配的录音会话数组，按创建时间倒序排列。
+    /// - Throws: Core Data 查询错误。
+    func searchSessions(matching query: String) throws -> [RecordingSession]
+
     /// 删除指定的录音会话，并同步删除其磁盘上的音频文件。
     /// - Parameter session: 待删除的会话。
     /// - Throws: Core Data 保存错误。
@@ -49,6 +55,20 @@ final class RecordingSessionRepository: RecordingSessionRepositoryProtocol {
 
     func fetchAllSessions() throws -> [RecordingSession] {
         let request = RecordingSession.fetchRequest()
+        request.sortDescriptors = [NSSortDescriptor(keyPath: \RecordingSession.createdAt, ascending: false)]
+        return try context.fetch(request)
+    }
+
+    func searchSessions(matching query: String) throws -> [RecordingSession] {
+        let trimmed = query.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty else {
+            return try fetchAllSessions()
+        }
+        let request = RecordingSession.fetchRequest()
+        request.predicate = NSPredicate(
+            format: "title CONTAINS[cd] %@ OR SUBQUERY(segments, $segment, $segment.text CONTAINS[cd] %@).@count > 0",
+            trimmed, trimmed
+        )
         request.sortDescriptors = [NSSortDescriptor(keyPath: \RecordingSession.createdAt, ascending: false)]
         return try context.fetch(request)
     }

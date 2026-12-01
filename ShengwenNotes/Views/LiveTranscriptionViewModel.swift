@@ -61,6 +61,11 @@ final class LiveTranscriptionViewModel: ObservableObject {
             isRecording = true
             startTimer()
 
+            if !transcriptionService.isTranscriptionActive {
+                // 录音与转写解耦：识别不可用时仍保存录音，可事后在详情页补转写。
+                errorMessage = AppError.transcriptionFailed("语音识别不可用，本次将仅保存录音，可稍后在详情页补转写").userMessage
+            }
+
             Task { @MainActor [weak self] in
                 do {
                     for try await result in stream {
@@ -107,13 +112,17 @@ final class LiveTranscriptionViewModel: ObservableObject {
         }
     }
 
-    /// 无任何转写片段时删除会话记录与音频文件，避免产生垃圾数据。
-    /// - Returns: 是否已删除空会话。
+    /// 清理无效会话：仅当无转写片段且没有可用音频（误触）时删除记录与文件。
+    /// 有音频文件的「仅录音」会话保留，可事后补转写。
+    /// - Returns: 是否已删除会话。
     @discardableResult
     private func cleanupSessionIfEmpty() -> Bool {
         guard let session = recordingSession,
               session.segments?.count ?? 0 == 0 else { return false }
-        if let path = session.audioFileURL, !path.isEmpty {
+        let path = session.audioFileURL ?? ""
+        let hasAudioFile = !path.isEmpty && FileManager.default.fileExists(atPath: path)
+        guard !hasAudioFile || session.duration < 2 else { return false }
+        if hasAudioFile {
             try? FileManager.default.removeItem(atPath: path)
         }
         try? repository.deleteSession(session)

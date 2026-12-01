@@ -51,8 +51,24 @@ final class MockTranscriptionService: TranscriptionServiceProtocol {
     var setupError: Error?
     var recordingURL: URL?
     var currentTime: TimeInterval = 0
+    var isTranscriptionActive = true
+    /// 文件转写返回的结果，默认复用 `results`。
+    var fileResults: [TranscriptionResult]?
 
     func requestAuthorization() async -> Bool { true }
+
+    func transcribeAudioFile(at url: URL, locale: Locale) async throws -> AsyncThrowingStream<TranscriptionResult, Error> {
+        if let setupError {
+            throw setupError
+        }
+        let fileResults = fileResults ?? results
+        return AsyncThrowingStream { continuation in
+            for result in fileResults {
+                continuation.yield(result)
+            }
+            continuation.finish()
+        }
+    }
 
     func startTranscribing(locale: Locale, audioFileURL: URL?) async throws -> AsyncThrowingStream<TranscriptionResult, Error> {
         if let setupError {

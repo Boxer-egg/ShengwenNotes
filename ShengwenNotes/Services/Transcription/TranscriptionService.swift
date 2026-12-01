@@ -21,6 +21,7 @@ final class TranscriptionService: NSObject, TranscriptionServiceProtocol {
     private static let maxConsecutiveFailures = 3
 
     private(set) var recordingURL: URL?
+    private(set) var isTranscriptionActive = false
 
     var currentTime: TimeInterval {
         guard let start = recordingStartTime else { return 0 }
@@ -47,19 +48,16 @@ final class TranscriptionService: NSObject, TranscriptionServiceProtocol {
 
     func startTranscribing(locale: Locale = Locale(identifier: "zh-CN"),
                            audioFileURL: URL? = nil) async throws -> AsyncThrowingStream<TranscriptionResult, Error> {
-        guard await requestAuthorization() else {
-            throw AppError.speechRecognitionDenied
-        }
+        // 麦克风是录音的硬前提；语音识别不可用时降级为「仅录音」，不阻塞录音流程。
         guard await requestMicrophonePermission() else {
             throw AppError.microphoneDenied
         }
 
+        let speechAuthorized = await requestAuthorization()
         let recognizer = SFSpeechRecognizer(locale: locale)
         recognizer?.delegate = self
-        guard let recognizer, recognizer.isAvailable else {
-            throw AppError.transcriptionFailed("当前设备不支持该语言的语音识别")
-        }
-        speechRecognizer = recognizer
+        isTranscriptionActive = speechAuthorized && (recognizer?.isAvailable ?? false)
+        speechRecognizer = isTranscriptionActive ? recognizer : nil
 
         do {
             let session = AVAudioSession.sharedInstance()
@@ -97,8 +95,99 @@ final class TranscriptionService: NSObject, TranscriptionServiceProtocol {
         consecutiveFailures = 0
 
         return AsyncThrowingStream { continuation in
+            guard self.isTranscriptionActive else {
+                // 仅录音模式：流立即结束，录音继续写入文件。
+                continuation.finish()
+                return
+            }
             self.startRecognitionTask(continuation: continuation)
         }
+    }
+
+    func transcribeAudioFile(at url: URL, locale: Locale = Locale(identifier: "zh-CN")) async throws -> AsyncThrowingStream<TranscriptionResult, Error> {
+        guard await requestAuthorization() else {
+            throw AppError.speechRecognitionDenied
+        }
+        guard FileManager.default.fileExists(atPath: url.path) else {
+            throw AppError.recordingFailed("音频文件不存在或已被删除")
+        }
+        guard let recognizer = SFSpeechRecognizer(locale: locale), recognizer.isAvailable else {
+            throw AppError.transcriptionFailed("当前设备不支持该语言的语音识别")
+        }
+
+        let request = SFSpeechURLRecognitionRequest(url: url)
+        request.shouldReportPartialResults = true
+        if recognizer.supportsOnDeviceRecognition {
+            request.requiresOnDeviceRecognition = true
+        }
+
+        return AsyncThrowingStream { continuation in
+            recognizer.recognitionTask(with: request) { result, error in
+                if let result {
+                    if result.isFinal {
+                        // 最终结果按语句停顿切分为多条，保证对话稿可读、可定位。
+                        for chunk in Self.chunkTranscription(result.bestTranscription) {
+                            continuation.yield(chunk)
+                        }
+                        continuation.finish()
+                    } else {
+                        let words = result.bestTranscription.segments
+                        let elapsed = words.last.map { $0.timestamp + $0.duration } ?? 0
+                        continuation.yield(TranscriptionResult(
+                            text: result.bestTranscription.formattedString,
+                            speakerLabel: "说话人 1",
+                            startTime: elapsed,
+                            endTime: elapsed,
+                            isFinal: false
+                        ))
+                    }
+                }
+                if let error {
+                    continuation.finish(throwing: AppError.transcriptionFailed(error.localizedDescription))
+                }
+            }
+        }
+    }
+
+    /// 将整段识别结果按停顿（>1.2s）或长度（>20s）切分为语句级片段。
+    static func chunkTranscription(_ transcription: SFTranscription,
+                                   maxGap: TimeInterval = 1.2,
+                                   maxDuration: TimeInterval = 20) -> [TranscriptionResult] {
+        let words = transcription.segments
+        guard !words.isEmpty else { return [] }
+        var chunks: [TranscriptionResult] = []
+        var currentWords: [SFTranscriptionSegment] = []
+
+        func flush() {
+            guard let first = currentWords.first, let last = currentWords.last else { return }
+            // 中文按字拼接，纯 ASCII（英文）词之间需要空格。
+            let isASCIIOnly = currentWords.allSatisfy { segment in
+                segment.substring.allSatisfy { $0.isASCII }
+            }
+            let text = currentWords.map { $0.substring }.joined(separator: isASCIIOnly ? " " : "")
+                .trimmingCharacters(in: .whitespaces)
+            if !text.isEmpty {
+                chunks.append(TranscriptionResult(
+                    text: text,
+                    speakerLabel: "说话人 1",
+                    startTime: first.timestamp,
+                    endTime: last.timestamp + last.duration,
+                    isFinal: true
+                ))
+            }
+            currentWords = []
+        }
+
+        for word in words {
+            if let previous = currentWords.last,
+               word.timestamp - (previous.timestamp + previous.duration) > maxGap
+                || word.timestamp + word.duration - (currentWords.first?.timestamp ?? 0) > maxDuration {
+                flush()
+            }
+            currentWords.append(word)
+        }
+        flush()
+        return chunks
     }
 
     /// 启动一次识别任务；任务到期或出错且仍在录音时自动重启，实现长时间持续转写。
@@ -173,6 +262,7 @@ final class TranscriptionService: NSObject, TranscriptionServiceProtocol {
 
     func stopTranscribing() {
         isRecording = false
+        isTranscriptionActive = false
         recognitionRequest?.endAudio()
         recognitionTask?.cancel()
         recognitionTask = nil

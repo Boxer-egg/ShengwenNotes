@@ -12,10 +12,27 @@ final class AISummaryServiceTests: XCTestCase {
         }
     }
 
-    func testParseValidJSONResponse() async throws {
+    func testParseStructuredJSONResponse() async throws {
         let config = URLSessionConfiguration.ephemeral
         config.protocolClasses = [MockOpenAIURLProtocol.self]
         let session = URLSession(configuration: config)
+        MockOpenAIURLProtocol.statusCode = 200
+
+        MockOpenAIURLProtocol.mockResponse = """
+        {"choices":[{"message":{"content":"{\\\"keywords\\\":[{\\\"text\\\":\\\"测试\\\",\\\"refs\\\":[1,3]}],\\\"todos\\\":[{\\\"task\\\":\\\"完成测试\\\",\\\"assignee\\\":\\\"张三\\\",\\\"due\\\":\\\"周五\\\",\\\"refs\\\":[2]}]}"}}]}
+        """
+
+        let service = AISummaryService(apiKey: "test-key", baseURL: "https://api.openai.com/v1", model: "gpt-4o-mini", urlSession: session)
+        let result = try await service.summarize(transcript: "1. 测试对话")
+        XCTAssertEqual(result.keywords, [SummaryKeyword(text: "测试", refs: [1, 3])])
+        XCTAssertEqual(result.todos, [ActionItem(task: "完成测试", assignee: "张三", due: "周五", refs: [2])])
+    }
+
+    func testParseLegacyPlainStringArrays() async throws {
+        let config = URLSessionConfiguration.ephemeral
+        config.protocolClasses = [MockOpenAIURLProtocol.self]
+        let session = URLSession(configuration: config)
+        MockOpenAIURLProtocol.statusCode = 200
 
         MockOpenAIURLProtocol.mockResponse = """
         {"choices":[{"message":{"content":"{\\\"keywords\\\":[\\\"测试\\\"],\\\"todos\\\":[\\\"完成测试\\\"]}"}}]}
@@ -23,8 +40,8 @@ final class AISummaryServiceTests: XCTestCase {
 
         let service = AISummaryService(apiKey: "test-key", baseURL: "https://api.openai.com/v1", model: "gpt-4o-mini", urlSession: session)
         let result = try await service.summarize(transcript: "测试对话")
-        XCTAssertEqual(result.keywords, ["测试"])
-        XCTAssertEqual(result.todos, ["完成测试"])
+        XCTAssertEqual(result.keywords, [SummaryKeyword(text: "测试", refs: [])])
+        XCTAssertEqual(result.todos, [ActionItem(task: "完成测试", assignee: nil, due: nil, refs: [])])
     }
 
     func testUnauthorizedResponseThrowsAPIKeyInvalid() async {
