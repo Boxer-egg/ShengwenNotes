@@ -4,7 +4,7 @@ iOS 实时录音转写笔记应用：录音的同时将语音实时转为文字�
 
 ## 功能特性
 
-- **实时录音转写**：基于 Speech 框架端侧识别（中文普通话），录音与转写共用一路音频流，转写文字实时上屏
+- **实时录音转写**：基于 Speech 框架端侧识别（中文普通话），录音与转写共用一路音频流，转写文字实时上屏；识别任务到达系统时长上限后自动重启，支持长时间录音
 - **说话人标记**：对话按说话人分气泡展示，点击说话人可重命名（如「说话人 1」→「张三」）
 - **历史记录**：录音会话持久化（Core Data），支持查看完整对话稿、滑动删除
 - **AI 一键总结**：调用 OpenAI 兼容 API 提取关键词与待办事项，API Key 存于系统钥匙串
@@ -54,7 +54,7 @@ xcodebuild -project ShengwenNotes.xcodeproj -scheme ShengwenNotes \
 ```
 ShengwenNotes/
 ├── Core/               # 错误定义、Core Data 栈、Keychain、工具函数
-├── Services/           # 转写 / 录音 / 说话人标记 / AI 总结服务（协议 + 实现）
+├── Services/           # 转写（含录音）/ 说话人标记 / AI 总结服务（协议 + 实现）
 ├── Views/              # 首页、实时转写、历史列表/详情、设置及各组件
 └── ShengwenNotesApp.swift
 ShengwenNotesTests/     # 单元测试（服务层与持久层）

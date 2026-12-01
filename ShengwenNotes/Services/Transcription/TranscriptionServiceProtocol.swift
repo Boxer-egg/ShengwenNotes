@@ -38,8 +38,9 @@ protocol TranscriptionServiceProtocol: AnyObject {
     /// - Parameters:
     ///   - locale: 识别语言，默认中文普通话。
     ///   - audioFileURL: 可选的音频输出文件 URL；传入后会在转写同时写入录音。
-    /// - Returns: 转写结果异步流。
-    func startTranscribing(locale: Locale, audioFileURL: URL?) -> AsyncStream<TranscriptionResult>
+    /// - Returns: 转写结果异步流，运行期错误通过抛出传递。
+    /// - Throws: 权限被拒、音频会话或引擎启动失败时抛出 `AppError`。
+    func startTranscribing(locale: Locale, audioFileURL: URL?) async throws -> AsyncThrowingStream<TranscriptionResult, Error>
 
     /// 停止转写。
     func stopTranscribing()

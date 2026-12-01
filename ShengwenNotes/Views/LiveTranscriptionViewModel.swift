@@ -2,7 +2,7 @@ import Foundation
 import Combine
 
 /// 实时转写页展示用片段模型。
-struct TranscriptionSegmentViewModel: Identifiable {
+struct TranscriptionSegmentViewModel: Identifiable, Equatable {
     let id: UUID
     let speaker: String
     let text: String
@@ -54,7 +54,7 @@ final class LiveTranscriptionViewModel: ObservableObject {
             )
             recordingSession = session
 
-            let stream = transcriptionService.startTranscribing(
+            let stream = try await transcriptionService.startTranscribing(
                 locale: Locale(identifier: "zh-CN"),
                 audioFileURL: audioURL
             )
@@ -62,12 +62,20 @@ final class LiveTranscriptionViewModel: ObservableObject {
             startTimer()
 
             Task { @MainActor [weak self] in
-                for await result in stream {
-                    self?.addSegment(result)
+                do {
+                    for try await result in stream {
+                        self?.addSegment(result)
+                    }
+                } catch {
+                    // 运行期转写失败：提示用户并停止录音，避免“计时在走但没有文字”的假录音状态。
+                    guard let self else { return }
+                    self.errorMessage = (error as? AppError)?.userMessage ?? error.localizedDescription
+                    await self.stopRecording()
                 }
             }
         } catch {
             errorMessage = (error as? AppError)?.userMessage ?? error.localizedDescription
+            cleanupSessionIfEmpty()
         }
     }
 
@@ -88,6 +96,9 @@ final class LiveTranscriptionViewModel: ObservableObject {
 
         if let session = recordingSession {
             session.duration = finalDuration
+            if cleanupSessionIfEmpty() {
+                return
+            }
             do {
                 try repository.saveContext()
             } catch {
@@ -96,14 +107,29 @@ final class LiveTranscriptionViewModel: ObservableObject {
         }
     }
 
+    /// 无任何转写片段时删除会话记录与音频文件，避免产生垃圾数据。
+    /// - Returns: 是否已删除空会话。
+    @discardableResult
+    private func cleanupSessionIfEmpty() -> Bool {
+        guard let session = recordingSession,
+              session.segments?.count ?? 0 == 0 else { return false }
+        if let path = session.audioFileURL, !path.isEmpty {
+            try? FileManager.default.removeItem(atPath: path)
+        }
+        try? repository.deleteSession(session)
+        recordingSession = nil
+        return true
+    }
+
     /// 将指定说话人标签重命名为新名称。
     /// - Parameters:
     ///   - oldName: 原标签，如「说话人 1」。
-    ///   - newName: 新名称，如「张三」。
+    ///   - newName: 新名称，如「张三」。空白或未变化时忽略。
     func renameSpeaker(_ oldName: String, to newName: String) {
-        guard let session = recordingSession else { return }
+        let trimmed = newName.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty, trimmed != oldName, let session = recordingSession else { return }
         do {
-            try speakerService.renameSpeaker(from: oldName, to: newName, in: session)
+            try speakerService.renameSpeaker(from: oldName, to: trimmed, in: session)
             updateSegmentsFromSession()
         } catch {
             errorMessage = (error as? AppError)?.userMessage ?? error.localizedDescription

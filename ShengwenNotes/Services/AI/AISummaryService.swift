@@ -35,7 +35,12 @@ final class AISummaryService: AISummaryServiceProtocol {
             temperature: 0.3
         )
 
-        guard let url = URL(string: "\(baseURL)/chat/completions") else {
+        // 去掉末尾斜杠，避免拼出双斜杠路径。
+        var trimmedBaseURL = baseURL
+        while trimmedBaseURL.hasSuffix("/") {
+            trimmedBaseURL.removeLast()
+        }
+        guard let url = URL(string: "\(trimmedBaseURL)/chat/completions") else {
             throw AppError.networkError
         }
 
@@ -45,10 +50,32 @@ final class AISummaryService: AISummaryServiceProtocol {
         urlRequest.setValue("Bearer \(apiKey)", forHTTPHeaderField: "Authorization")
         urlRequest.httpBody = try JSONEncoder().encode(request)
 
-        let (data, response) = try await urlSession.data(for: urlRequest)
+        let data: Data
+        let response: URLResponse
+        do {
+            (data, response) = try await urlSession.data(for: urlRequest)
+        } catch {
+            // 网络层失败（断网、超时等）统一映射为网络错误，避免向用户展示英文系统错误。
+            throw AppError.networkError
+        }
 
-        guard let httpResponse = response as? HTTPURLResponse, (200...299).contains(httpResponse.statusCode) else {
+        guard let httpResponse = response as? HTTPURLResponse else {
+            throw AppError.networkError
+        }
+        // 按状态码给出准确提示，避免所有失败都误报为「API Key 无效」。
+        switch httpResponse.statusCode {
+        case 200...299:
+            break
+        case 401, 403:
             throw AppError.apiKeyInvalid
+        case 404:
+            throw AppError.unknown("接口地址不存在，请检查 Base URL 配置")
+        case 429:
+            throw AppError.unknown("请求过于频繁或额度不足，请稍后重试")
+        case 500...599:
+            throw AppError.unknown("AI 服务暂时不可用，请稍后重试")
+        default:
+            throw AppError.unknown("请求失败（HTTP \(httpResponse.statusCode)）")
         }
 
         let chatResponse = try JSONDecoder().decode(OpenAIChatResponse.self, from: data)

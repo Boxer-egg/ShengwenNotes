@@ -1,4 +1,5 @@
 import SwiftUI
+import CoreData
 @preconcurrency import EventKit
 
 /// 历史录音详情页，展示完整对话稿与 AI 总结。
@@ -51,7 +52,10 @@ struct HistoryDetailView: View {
             viewModel.loadSegments(from: session)
         }
         .alert("提示", isPresented: $showingAPIKeyAlert) {
-            Button("确定", role: .cancel) {}
+            Button("确定", role: .cancel) {
+                // 清空错误，否则相同错误再次出现时 onChange 不触发，alert 无法弹出。
+                viewModel.errorMessage = nil
+            }
         } message: {
             Text(viewModel.errorMessage ?? "")
         }
@@ -145,5 +149,28 @@ final class HistoryDetailViewModel: ObservableObject {
 }
 
 #Preview {
-    HistoryDetailView(session: RecordingSession())
+    // 使用内存容器构造预览数据，直接调用 NSManagedObject 的无参 init 会崩溃。
+    let container = NSPersistentContainer(name: "ShengwenNotesModel")
+    let description = NSPersistentStoreDescription()
+    description.type = NSInMemoryStoreType
+    container.persistentStoreDescriptions = [description]
+    container.loadPersistentStores { _, _ in }
+
+    let context = container.viewContext
+    let session = RecordingSession(context: context)
+    session.id = UUID()
+    session.title = "示例录音"
+    session.createdAt = Date()
+
+    let segment = TranscriptionSegment(context: context)
+    segment.id = UUID()
+    segment.text = "你好，这是一段示例对话。"
+    segment.speakerLabel = "说话人 1"
+    segment.startTime = 0
+    segment.endTime = 2
+    segment.session = session
+
+    return NavigationStack {
+        HistoryDetailView(session: session)
+    }
 }

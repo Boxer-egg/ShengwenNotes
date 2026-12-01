@@ -16,7 +16,7 @@ protocol RecordingSessionRepositoryProtocol {
     /// - Throws: Core Data 查询错误。
     func fetchAllSessions() throws -> [RecordingSession]
 
-    /// 删除指定的录音会话。
+    /// 删除指定的录音会话，并同步删除其磁盘上的音频文件。
     /// - Parameter session: 待删除的会话。
     /// - Throws: Core Data 保存错误。
     func deleteSession(_ session: RecordingSession) throws
@@ -54,6 +54,10 @@ final class RecordingSessionRepository: RecordingSessionRepositoryProtocol {
     }
 
     func deleteSession(_ session: RecordingSession) throws {
+        // 同步删除磁盘上的录音文件，避免残留占用存储空间。
+        if let path = session.audioFileURL, !path.isEmpty {
+            try? FileManager.default.removeItem(atPath: path)
+        }
         context.delete(session)
         try saveContext()
     }

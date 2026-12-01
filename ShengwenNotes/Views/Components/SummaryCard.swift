@@ -12,7 +12,8 @@ struct SummaryCard: View {
                     Text("关键词")
                         .font(.headline)
 
-                    HStack {
+                    // 关键词较多时自动换行，避免溢出屏幕。
+                    FlowLayout(spacing: 8) {
                         ForEach(summary.keywords, id: \.self) { keyword in
                             Text(keyword)
                                 .font(.caption)

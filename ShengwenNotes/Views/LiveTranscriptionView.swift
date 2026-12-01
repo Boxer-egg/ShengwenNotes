@@ -71,23 +71,37 @@ struct LiveTranscriptionView: View {
     }
 
     private var segmentList: some View {
-        ScrollView {
-            LazyVStack(spacing: 12) {
-                ForEach(viewModel.segments) { segment in
-                    segmentRow(for: segment)
+        ScrollViewReader { proxy in
+            ScrollView {
+                LazyVStack(spacing: 12) {
+                    ForEach(viewModel.segments) { segment in
+                        segmentRow(for: segment)
+                    }
+                    if let partial = viewModel.partialSegment {
+                        TranscriptionBubble(
+                            speaker: partial.speaker,
+                            text: partial.text,
+                            timeString: partial.timeString,
+                            onRename: {}
+                        )
+                        .opacity(0.6)
+                        .accessibilityLabel("正在识别：\(partial.text)")
+                        .id(partial.id)
+                    }
                 }
-                if let partial = viewModel.partialSegment {
-                    TranscriptionBubble(
-                        speaker: partial.speaker,
-                        text: partial.text,
-                        timeString: partial.timeString,
-                        onRename: {}
-                    )
-                    .opacity(0.6)
-                    .accessibilityLabel("正在识别：\(partial.text)")
+                .padding()
+            }
+            // 新片段或识别文本更新时自动滚动到底部。
+            .onChange(of: viewModel.segments.last?.id) { newID in
+                if let newID {
+                    proxy.scrollTo(newID, anchor: .bottom)
                 }
             }
-            .padding()
+            .onChange(of: viewModel.partialSegment) { newPartial in
+                if let newPartial {
+                    proxy.scrollTo(newPartial.id, anchor: .bottom)
+                }
+            }
         }
     }
 
